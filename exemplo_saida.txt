@@ -1,0 +1,103 @@
+EXEMPLO DE SAÍDA DO SISTEMA ESPECIALISTA
+==========================================
+
+Executando: python demo_simples.py
+
+============================================================
+DEMONSTRAÇÃO DO SISTEMA ESPECIALISTA
+============================================================
+
+1. Criando base de conhecimento...
+
+2. Configurando regras de diagnóstico...
+Configurando regras de diagnóstico respiratório...
+Regra adicionada: SE febre_alta E tosse ENTÃO infecção_respiratória
+Regra adicionada: SE tosse E dor_no_peito ENTÃO irritação_respiratória
+Regra adicionada: SE dificuldade_respirar E chiado_no_peito ENTÃO broncoespasmo
+Regra adicionada: SE infecção_respiratória E dificuldade_respirar ENTÃO pneumonia
+Regra adicionada: SE infecção_respiratória E dor_no_peito ENTÃO bronquite
+Regra adicionada: SE broncoespasmo E tosse_persistente ENTÃO asma
+Regra adicionada: SE febre_alta E calafrios E tosse_produtiva ENTÃO pneumonia_bacteriana
+Regra adicionada: SE tosse_seca E dor_de_garganta E coriza ENTÃO resfriado_comum
+Regra adicionada: SE febre_baixa E tosse E dor_de_cabeça ENTÃO gripe
+Regra adicionada: SE pneumonia E febre_muito_alta ENTÃO pneumonia_grave
+Regra adicionada: SE asma E dificuldade_respirar_severa ENTÃO crise_asmática
+Regra adicionada: SE pneumonia E confusão_mental ENTÃO pneumonia_com_complicações
+Regra adicionada: SE bronquite E febre_persistente ENTÃO bronquite_infecciosa
+Total de 13 regras configuradas.
+
+3. Inicializando sistema especialista...
+
+4. Simulando sintomas do paciente...
+Sintomas relatados: febre_alta, tosse, dificuldade_respirar
+
+5. Adicionando sintomas ao sistema...
+
+Adicionando sintomas do paciente: febre_alta, tosse, dificuldade_respirar
+Fato adicionado: febre_alta
+Fato adicionado: tosse
+Fato adicionado: dificuldade_respirar
+
+6. Executando processo de inferência...
+
+============================================================
+INICIANDO PROCESSO DE INFERÊNCIA
+============================================================
+
+--- Iteração 1 ---
+Fatos atuais: febre_alta, tosse, dificuldade_respirar
+✓ Regra aplicada: SE febre_alta E tosse ENTÃO infecção_respiratória
+
+--- Iteração 2 ---
+Fatos atuais: febre_alta, tosse, dificuldade_respirar, infecção_respiratória
+✓ Regra aplicada: SE infecção_respiratória E dificuldade_respirar ENTÃO pneumonia
+
+--- Iteração 3 ---
+Fatos atuais: febre_alta, tosse, dificuldade_respirar, infecção_respiratória, pneumonia
+
+Processo de inferência concluído em 3 iterações.
+
+7. Resultado do diagnóstico:
+
+============================================================
+EXPLICAÇÃO DO RACIOCÍNIO
+============================================================
+Sintomas iniciais: febre_alta, tosse, dificuldade_respirar
+
+Passo 1:
+  • Observamos: febre_alta, tosse
+  • Aplicamos a regra: SE febre_alta E tosse ENTÃO infecção_respiratória
+  • Explicação: Febre alta combinada com tosse indica uma infecção no sistema respiratório
+  • Conclusão: infecção_respiratória
+
+Passo 2:
+  • Observamos: infecção_respiratória, dificuldade_respirar
+  • Aplicamos a regra: SE infecção_respiratória E dificuldade_respirar ENTÃO pneumonia
+  • Explicação: Infecção respiratória com dificuldade para respirar sugere pneumonia
+  • Conclusão: pneumonia
+
+DIAGNÓSTICOS FINAIS: infecção_respiratória, pneumonia
+============================================================
+
+============================================================
+RESUMO DO DIAGNÓSTICO
+============================================================
+Sintomas relatados: febre_alta, tosse, dificuldade_respirar
+Diagnósticos encontrados: infecção_respiratória, pneumonia
+
+Recomendações:
+  • Pneumonia: Consulte um médico imediatamente. Pode ser necessário tratamento com antibióticos.
+
+============================================================
+
+============================================================
+TODOS OS TESTES CONCLUÍDOS COM SUCESSO!
+============================================================
+O sistema especialista demonstrou sua capacidade de:
+• Aplicar regras de inferência sequencialmente
+• Chegar a diagnósticos precisos baseados em sintomas
+• Explicar o raciocínio seguido
+• Lidar com casos simples e complexos
+============================================================
+
+Deseja usar a interface interativa? (s/n):
